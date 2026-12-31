@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+  <link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"www.imrui.net","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"atom-one-dark","dark":"atom-one-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":true,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="2018 款米家投影仪一代（TYY01ZM &#x2F; Android 6.0.1 &#x2F; 2GB 内存）免刷机去广告、替换 Projectivy 轻量桌面、Emby 兼容避坑与 DHCP 主备双 DNS 容灾实战。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8 年老投影仪卡到怀疑人生？不刷机、零变砖，我用 ADB 给它彻底「瘦身」">
+<meta property="og:url" content="https://www.imrui.net/2026/12/05/8%E5%B9%B4%E8%80%81%E6%8A%95%E5%BD%B1%E4%BB%AA%E5%8D%A1%E5%88%B0%E6%80%80%E7%96%91%E4%BA%BA%E7%94%9F%EF%BC%9F%E4%B8%8D%E5%88%B7%E6%9C%BA%E9%9B%B6%E5%8F%98%E7%A0%96%EF%BC%8C%E6%88%91%E7%94%A8ADB%E7%BB%99%E5%AE%83%E5%BD%BB%E5%BA%95%E7%98%A6%E8%BA%AB/index.html">
+<meta property="og:site_name" content="七月流火 - 四零九六">
+<meta property="og:description" content="2018 款米家投影仪一代（TYY01ZM &#x2F; Android 6.0.1 &#x2F; 2GB 内存）免刷机去广告、替换 Projectivy 轻量桌面、Emby 兼容避坑与 DHCP 主备双 DNS 容灾实战。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://maxcdn.hjhblr.com/blog/posts/2026-12-05-mijia-projector-adb/01.webp">
+<meta property="og:image" content="https://maxcdn.hjhblr.com/blog/posts/2026-12-05-mijia-projector-adb/02.webp">
+<meta property="og:image" content="https://maxcdn.hjhblr.com/blog/posts/2026-12-05-mijia-projector-adb/03.webp">
+<meta property="article:published_time" content="2026-12-04T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-31T05:07:59.960Z">
+<meta property="article:author" content="Rui">
+<meta property="article:tag" content="若白知行">
+<meta property="article:tag" content="器·工具志">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://maxcdn.hjhblr.com/blog/posts/2026-12-05-mijia-projector-adb/01.webp">
+
+
+<link rel="canonical" href="https://www.imrui.net/2026/12/05/8%E5%B9%B4%E8%80%81%E6%8A%95%E5%BD%B1%E4%BB%AA%E5%8D%A1%E5%88%B0%E6%80%80%E7%96%91%E4%BA%BA%E7%94%9F%EF%BC%9F%E4%B8%8D%E5%88%B7%E6%9C%BA%E9%9B%B6%E5%8F%98%E7%A0%96%EF%BC%8C%E6%88%91%E7%94%A8ADB%E7%BB%99%E5%AE%83%E5%BD%BB%E5%BA%95%E7%98%A6%E8%BA%AB/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://www.imrui.net/2026/12/05/8%E5%B9%B4%E8%80%81%E6%8A%95%E5%BD%B1%E4%BB%AA%E5%8D%A1%E5%88%B0%E6%80%80%E7%96%91%E4%BA%BA%E7%94%9F%EF%BC%9F%E4%B8%8D%E5%88%B7%E6%9C%BA%E9%9B%B6%E5%8F%98%E7%A0%96%EF%BC%8C%E6%88%91%E7%94%A8ADB%E7%BB%99%E5%AE%83%E5%BD%BB%E5%BA%95%E7%98%A6%E8%BA%AB/","path":"2026/12/05/8年老投影仪卡到怀疑人生？不刷机零变砖，我用ADB给它彻底瘦身/","title":"8 年老投影仪卡到怀疑人生？不刷机、零变砖，我用 ADB 给它彻底「瘦身」"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>8 年老投影仪卡到怀疑人生？不刷机、零变砖，我用 ADB 给它彻底「瘦身」 | 七月流火 - 四零九六</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-80328712-1"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"UA-80328712-1","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+  <script src="/js/third-party/analytics/baidu-analytics.js" defer></script>
+  <script async src="https://hm.baidu.com/hm.js?58f4c86270649dc42411a470eaf38998"></script>
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.5.0/dist/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":"forest","js":{"url":"https://cdn.jsdelivr.net/npm/mermaid@11.10.1/dist/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="七月流火 - 四零九六" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">七月流火 - 四零九六</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">imrui</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E5%89%8D%E9%9D%A2"><span class="nav-number">1.</span> <span class="nav-text">写在前面</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E7%9B%B4%E6%8E%A5%E5%88%B7%E7%AC%AC%E4%B8%89%E6%96%B9-ROM%EF%BC%9F"><span class="nav-number">1.1.</span> <span class="nav-text">为什么不直接刷第三方 ROM？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%BC%80%E5%90%AF-ADB%EF%BC%8C%E5%85%88%E6%8D%A2%E6%8E%89%E5%8E%9F%E5%8E%82%E6%A1%8C%E9%9D%A2"><span class="nav-number">2.</span> <span class="nav-text">一、开启 ADB，先换掉原厂桌面</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%89%93%E5%BC%80%E5%BC%80%E5%8F%91%E8%80%85%E9%80%89%E9%A1%B9%E4%B8%8E%E6%97%A0%E7%BA%BF-ADB"><span class="nav-number">2.1.</span> <span class="nav-text">1. 打开开发者选项与无线 ADB</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%AE%89%E8%A3%85%E5%B9%B6%E9%AA%8C%E8%AF%81-Projectivy-Launcher"><span class="nav-number">2.2.</span> <span class="nav-text">2. 安装并验证 Projectivy Launcher</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2GB-%E5%86%85%E5%AD%98%E7%9A%84%E6%9C%80%E4%BD%B3%E9%85%8D%E7%BD%AE%E5%BB%BA%E8%AE%AE"><span class="nav-number">2.3.</span> <span class="nav-text">3. 2GB 内存的最佳配置建议</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81ADB-%E7%B2%BE%E7%AE%80-27-%E4%B8%AA%E7%BB%84%E4%BB%B6%EF%BC%8C%E5%AE%9E%E6%B5%8B%E9%87%8A%E6%94%BE-336MB-%E5%86%85%E5%AD%98"><span class="nav-number">3.</span> <span class="nav-text">二、ADB 精简 27 个组件，实测释放 336MB 内存</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Android-6-0-1-%E7%9A%84%E4%B8%80%E4%B8%AA%E5%B0%8F%E5%9D%91"><span class="nav-number">3.1.</span> <span class="nav-text">Android 6.0.1 的一个小坑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%B2%E9%AA%8C%E8%AF%81%E7%B2%BE%E7%AE%80%E6%B8%85%E5%8D%95%EF%BC%88%E5%85%B1-27-%E4%B8%AA%EF%BC%89"><span class="nav-number">3.2.</span> <span class="nav-text">已验证精简清单（共 27 个）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%A5%E7%A6%81%E7%B2%BE%E7%AE%80%E7%9A%84%E6%A0%B8%E5%BF%83%E7%99%BD%E5%90%8D%E5%8D%95"><span class="nav-number">3.3.</span> <span class="nav-text">严禁精简的核心白名单</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A1%BA%E6%89%8B%E7%BB%99%E5%8A%A8%E7%94%BB%E6%8F%90%E9%80%9F-%E5%AE%9E%E6%B5%8B%E5%AF%B9%E6%AF%94"><span class="nav-number">3.4.</span> <span class="nav-text">顺手给动画提速 &amp; 实测对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81Android-6-0-1-%E8%A7%82%E5%BD%B1%E8%BD%AF%E4%BB%B6%E5%8D%87%E7%BA%A7%E4%B8%8E-Emby-%E9%81%BF%E5%9D%91"><span class="nav-number">4.</span> <span class="nav-text">三、Android 6.0.1 观影软件升级与 Emby 避坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%85%A5%E9%81%BF%E5%9D%91%EF%BC%9A%E4%B8%BB%E5%A4%87%E5%8F%8C-DNS-%E5%AE%B9%E7%81%BE%E4%B8%8E-MIUI%E3%80%8C%E5%8D%95-DNS-%E6%98%BE%E7%A4%BA%E6%A1%86%E3%80%8D%E5%81%87%E8%B1%A1"><span class="nav-number">5.</span> <span class="nav-text">四、网络接入避坑：主备双 DNS 容灾与 MIUI「单 DNS 显示框」假象</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%8E%9F%E6%9C%AC%E7%9A%84%E9%9A%90%E6%82%A3%EF%BC%9A%E6%89%8B%E5%8A%A8%E9%9D%99%E6%80%81-IP-%E7%BC%BA%E5%A4%87%E9%80%89-DNS"><span class="nav-number">5.1.</span> <span class="nav-text">1. 原本的隐患：手动静态 IP 缺备选 DNS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%AD%A3%E7%A1%AE%E5%81%9A%E6%B3%95%EF%BC%9A%E4%B8%BB%E8%B7%AF%E7%94%B1-DHCP-%E9%9D%99%E6%80%81%E7%BB%91%E5%AE%9A-%E8%87%AA%E5%8A%A8%E8%8E%B7%E5%8F%96"><span class="nav-number">5.2.</span> <span class="nav-text">2. 正确做法：主路由 DHCP 静态绑定 + 自动获取</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%B7%AE%E7%82%B9%E8%A2%AB%E9%AA%97%E7%9A%84%E5%A4%A7%E5%9D%91%EF%BC%9AMIUI-TV-%E7%95%8C%E9%9D%A2%E5%8F%AA%E6%98%BE%E7%A4%BA%E4%B8%80%E4%B8%AA-DNS"><span class="nav-number">5.3.</span> <span class="nav-text">3. 差点被骗的大坑：MIUI TV 界面只显示一个 DNS</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%94%B6%E5%B0%BE%E6%A3%80%E6%9F%A5%E4%B8%8E%E5%BA%94%E6%80%A5%E5%85%9C%E5%BA%95"><span class="nav-number">6.</span> <span class="nav-text">五、收尾检查与应急兜底</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Rui"
+      src="/images/avatar2.jpg">
+  <p class="site-author-name" itemprop="name">Rui</p>
+  <div class="site-description" itemprop="description">天道有常，或因人势而迟，然终不误。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">32</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">17</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/imrui" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;imrui" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:hilo.sky.do@gmail.com" title="E-Mail → mailto:hilo.sky.do@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://www.imrui.net/2026/12/05/8%E5%B9%B4%E8%80%81%E6%8A%95%E5%BD%B1%E4%BB%AA%E5%8D%A1%E5%88%B0%E6%80%80%E7%96%91%E4%BA%BA%E7%94%9F%EF%BC%9F%E4%B8%8D%E5%88%B7%E6%9C%BA%E9%9B%B6%E5%8F%98%E7%A0%96%EF%BC%8C%E6%88%91%E7%94%A8ADB%E7%BB%99%E5%AE%83%E5%BD%BB%E5%BA%95%E7%98%A6%E8%BA%AB/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar2.jpg">
+      <meta itemprop="name" content="Rui">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="七月流火 - 四零九六">
+      <meta itemprop="description" content="天道有常，或因人势而迟，然终不误。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="8 年老投影仪卡到怀疑人生？不刷机、零变砖，我用 ADB 给它彻底「瘦身」 | 七月流火 - 四零九六">
+      <meta itemprop="description" content="2018 款米家投影仪一代（TYY01ZM &#x2F; Android 6.0.1 &#x2F; 2GB 内存）免刷机去广告、替换 Projectivy 轻量桌面、Emby 兼容避坑与 DHCP 主备双 DNS 容灾实战。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          8 年老投影仪卡到怀疑人生？不刷机、零变砖，我用 ADB 给它彻底「瘦身」
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-31 13:07:59" itemprop="dateModified" datetime="2026-12-31T13:07:59+08:00">2026-12-31</time>
+    </span>
+
+  
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Disqus：</span>
+    
+    <a title="disqus" href="/2026/12/05/8%E5%B9%B4%E8%80%81%E6%8A%95%E5%BD%B1%E4%BB%AA%E5%8D%A1%E5%88%B0%E6%80%80%E7%96%91%E4%BA%BA%E7%94%9F%EF%BC%9F%E4%B8%8D%E5%88%B7%E6%9C%BA%E9%9B%B6%E5%8F%98%E7%A0%96%EF%BC%8C%E6%88%91%E7%94%A8ADB%E7%BB%99%E5%AE%83%E5%BD%BB%E5%BA%95%E7%98%A6%E8%BA%AB/#disqus_thread" itemprop="discussionUrl">
+      <span class="post-comments-count disqus-comment-count" data-disqus-identifier="2026/12/05/8年老投影仪卡到怀疑人生？不刷机零变砖，我用ADB给它彻底瘦身/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>3.3k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>12 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">2018 款米家投影仪一代（TYY01ZM / Android 6.0.1 / 2GB 内存）免刷机去广告、替换 Projectivy 轻量桌面、Emby 兼容避坑与 DHCP 主备双 DNS 容灾实战。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p><img src="https://maxcdn.hjhblr.com/blog/posts/2026-12-05-mijia-projector-adb/01.webp" alt="Image 1"></p>
+<blockquote>
+<p>一台 2018 年买的米家投影仪一代（<code>TYY01ZM</code>），2GB 内存、Android 6.0.1，放今天早就属于「古董级」配置。开机广告、满屏瀑布流推荐、遥控器按两下卡三秒，扔了可惜，硬刷第三方 ROM 又怕变砖。</p>
+<p>这篇文章完整记录我的<strong>免刷机、全可逆</strong>改造方案：替换轻量桌面、ADB 精简 27 个冗余组件、实测释放 336MB 空闲内存，顺带把 Android 6.0.1 装 Emby 的版本坑和 MIUI TV 单 DNS 显示框的假象一次性踩平。文中所有 IP 地址、MAC 地址、Wi-Fi 名称均为<strong>示例值</strong>，请按你的实际环境替换。</p>
+</blockquote>
+<hr>
+<h2 id="写在前面"><a href="#写在前面" class="headerlink" title="写在前面"></a>写在前面</h2><p>老款智能电视和投影仪，硬件其实没那么快坏——光机还能亮、1080P 还能看、对焦也还稳。真正把它们拖垮的，是<strong>越更新越臃肿的原厂系统和停不下来的后台广告服务</strong>。</p>
+<p>我手里这台 2018 款米家投影仪一代（<code>TYY01ZM</code>）就是典型：</p>
+<table>
+<thead>
+<tr>
+<th align="left">项目</th>
+<th align="left">硬件 &#x2F; 系统参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>型号 &#x2F; 代号</strong></td>
+<td align="left">米家投影仪一代标准版 <code>TYY01ZM</code>（<code>zodiac</code> &#x2F; <code>ZMiProj</code>）</td>
+</tr>
+<tr>
+<td align="left"><strong>处理器 &#x2F; 架构</strong></td>
+<td align="left">晶晨 Amlogic T968（四核 A53 1.8GHz），<code>armeabi-v7a</code></td>
+</tr>
+<tr>
+<td align="left"><strong>内存 &#x2F; 存储</strong></td>
+<td align="left">2GB DDR3（系统可用约 <code>1600 MB</code>）&#x2F; 16GB eMMC</td>
+</tr>
+<tr>
+<td align="left"><strong>系统版本</strong></td>
+<td align="left">Android <code>6.0.1</code>（API &#x2F; SDK <code>23</code>），MIUI TV</td>
+</tr>
+</tbody></table>
+<p>2GB 内存，刚开机空闲内存就只剩 <strong>44 MB</strong>，点个应用要等半天。</p>
+<h3 id="为什么不直接刷第三方-ROM？"><a href="#为什么不直接刷第三方-ROM？" class="headerlink" title="为什么不直接刷第三方 ROM？"></a>为什么不直接刷第三方 ROM？</h3><p>折腾之前我先排除了硬刷机，原因很现实：</p>
+<ol>
+<li><strong>闭源硬件驱动绑死了原厂系统</strong>：投影仪高度依赖光机校准（<code>com.zmi.zmicalibrationapp</code>）、自动对焦马达（<code>projector.motor.service</code>）、风扇温控和蓝牙遥控底层服务，社区根本没有适配完善的高版本第三方 ROM。</li>
+<li><strong>线刷变砖成本太高</strong>：晶晨芯片一旦误刷了相近机型的包（比如把标准版和青春版 <code>MJJGTYDS02FM</code> 搞混），轻则黑屏无法对焦，重则拆机短接救砖。</li>
+<li><strong>免刷机 ADB 精简全可逆</strong>：只做用户级卸载、不破坏 <code>/system</code> 分区，随时可以通过官方 Recovery 恢复出厂设置，<strong>零变砖风险</strong>。</li>
+</ol>
+<hr>
+<h2 id="一、开启-ADB，先换掉原厂桌面"><a href="#一、开启-ADB，先换掉原厂桌面" class="headerlink" title="一、开启 ADB，先换掉原厂桌面"></a>一、开启 ADB，先换掉原厂桌面</h2><h3 id="1-打开开发者选项与无线-ADB"><a href="#1-打开开发者选项与无线-ADB" class="headerlink" title="1. 打开开发者选项与无线 ADB"></a>1. 打开开发者选项与无线 ADB</h3><ol>
+<li>投影仪进入 <strong>设置 → 关于 → 产品型号</strong>，连续按确认键 7 次开启开发者模式。</li>
+<li>进入 <strong>设置 → 账号与安全</strong>，打开 <strong>ADB 调试</strong> 和 <strong>允许安装未知来源应用</strong>。</li>
+<li>电脑端准备好 Google 官方 <code>platform-tools</code>，通过局域网连接投影仪（首次连接时，投影仪屏幕会弹授权框，勾选「一律允许」）：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb connect 192.168.X.32:5555</span><br><span class="line">adb devices -l</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-安装并验证-Projectivy-Launcher"><a href="#2-安装并验证-Projectivy-Launcher" class="headerlink" title="2. 安装并验证 Projectivy Launcher"></a>2. 安装并验证 Projectivy Launcher</h3><blockquote>
+<p>🔴 <strong>第一条安全铁律</strong>：<strong>务必先安装第三方桌面并实测能正常启动，最后再卸载原厂 PatchWall 桌面（<code>com.mitv.tvhome</code>）</strong>，防止系统找不到主屏幕直接黑屏。</p>
+</blockquote>
+<p>我选的是 <strong>Projectivy Launcher <code>v4.74</code></strong>（包名 <code>com.spocky.projengmenu</code>，来自 GitHub 官方开源仓库 <code>spocky/miproja1</code>），它原生支持 Android 6.0+，对小米系投影仪生态适配非常成熟。</p>
+<p>安装并拉起验证：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb -s 192.168.X.32:5555 install -r ProjectivyLauncher-4.74.apk</span><br><span class="line">adb -s 192.168.X.32:5555 shell <span class="string">&quot;monkey -p com.spocky.projengmenu -c android.intent.category.LAUNCHER 1&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="3-2GB-内存的最佳配置建议"><a href="#3-2GB-内存的最佳配置建议" class="headerlink" title="3. 2GB 内存的最佳配置建议"></a>3. 2GB 内存的最佳配置建议</h3><p>进入 Projectivy 右上角齿轮图标 → <strong>Projectivy Launcher 设置</strong>，按下面几项精简视觉开销：</p>
+<ul>
+<li><strong>通用 → 语言</strong>：切换为简体中文；</li>
+<li><strong>编辑分类</strong>：隐藏多余推荐行，只保留 <strong>收藏（Favorites）</strong>、<strong>应用（Apps）</strong>（有外接盒子再留 <strong>输入源 Inputs</strong>）；</li>
+<li><strong>外观 → 壁纸</strong>：设为 <strong>默认壁纸</strong> 或 <strong>渐变</strong>，关闭 <strong>模糊背景</strong>（高斯模糊在老芯片上很吃 GPU）；</li>
+<li><strong>外观 → 卡片</strong>：关闭复杂发光和阴影特效，单行排 5～6 个图标；</li>
+<li><strong>不用开无障碍服务</strong>：等会儿移除原厂桌面后，按 Home 键系统会自动交给 Projectivy 接管，关闭无障碍覆盖能再省一份常驻内存。</li>
+</ul>
+<hr>
+<h2 id="二、ADB-精简-27-个组件，实测释放-336MB-内存"><a href="#二、ADB-精简-27-个组件，实测释放-336MB-内存" class="headerlink" title="二、ADB 精简 27 个组件，实测释放 336MB 内存"></a>二、ADB 精简 27 个组件，实测释放 336MB 内存</h2><h3 id="Android-6-0-1-的一个小坑"><a href="#Android-6-0-1-的一个小坑" class="headerlink" title="Android 6.0.1 的一个小坑"></a>Android 6.0.1 的一个小坑</h3><p>很多网上教程会让你执行 <code>pm disable-user --user 0 &lt;包名&gt;</code> 来停用系统应用，但在 <strong>Android 6.0.1 非 Root 环境</strong>下，ADB Shell（<code>uid=2000</code>）执行这条命令会直接报 <code>SecurityException</code>。</p>
+<p>正确姿势是统一使用 <strong><code>pm uninstall --user 0 &lt;包名&gt;</code></strong>：</p>
+<ul>
+<li>它只从当前用户（user 0）卸载应用并清理缓存，彻底切断后台自启；</li>
+<li><code>/system</code> 分区里的原始 APK 纹丝不动，恢复出厂设置即可一键还原。</li>
+</ul>
+<h3 id="已验证精简清单（共-27-个）"><a href="#已验证精简清单（共-27-个）" class="headerlink" title="已验证精简清单（共 27 个）"></a>已验证精简清单（共 27 个）</h3><p>下面这 27 个组件在 <code>TYY01ZM</code> 上全部执行 <code>Success</code>，无任何副作用：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 广告、屏保、推送与遥测上报（12 个）</span></span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.miui.systemAdSolution</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.miui.tv.analytics</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.statistic</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mitv.osstatistic</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.devicereport</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mitv.tvpush.tvpushservice</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 mitv.service</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.tv.gallery</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.mitv.screensaver</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mibox.lockscreen</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xm.webcontent</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.mitv.appstore.component.land</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 商城、游戏中心、支付与杂项（12 个）</span></span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mitv.shop</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.mitv.shoplugin</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mibox.gamecenter</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.gamecenter.sdk.service.mibox</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mitv.payment</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mitv.pay</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.mipay.wallet.tv</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.mitv.alarmcenter</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mitv.calendar</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.tweather</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mimusic2</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mitv.searchcenter</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 禁止后台静默更新回滚（2 个）</span></span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.mitv.upgrade</span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.xiaomi.tv.appupgrade</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 原厂 PatchWall 桌面（再次确认新桌面能正常打开后，最后执行，1 个）</span></span><br><span class="line">adb -s 192.168.X.32:5555 shell pm uninstall --user 0 com.mitv.tvhome</span><br></pre></td></tr></table></figure>
+
+<h3 id="严禁精简的核心白名单"><a href="#严禁精简的核心白名单" class="headerlink" title="严禁精简的核心白名单"></a>严禁精简的核心白名单</h3><p>以下组件和投影仪硬件强绑定，<strong>千万别手滑删掉</strong>：</p>
+<ul>
+<li><strong>光机与对焦</strong>：<code>projector.motor.service</code>、<code>com.zmi.zmicalibrationapp</code>、<code>com.fengmi.testsuite</code></li>
+<li><strong>设置与输入源</strong>：<code>com.xiaomi.mitv.settings</code>、<code>com.xiaomi.mitv.providers.settings</code>、<code>com.android.settings</code>、<code>com.xiaomi.mitv.tvplayer</code>、<code>com.droidlogic</code>、<code>com.droidlogic.tvinput</code></li>
+<li><strong>蓝牙遥控与外设</strong>：<code>com.android.bluetooth</code>、<code>com.xiaomi.mitv.remotecontroller.service</code>、<code>com.droidlogic.service.remotecontrol</code>、<code>com.xiaomi.mitv.surrounddongle.service</code>、<code>com.xiaomi.mitv.subwoofer.service</code></li>
+<li><strong>文件管理与投屏</strong>：<code>com.xiaomi.mitv.mediaexplorer</code>、<code>com.xiaomi.miplay</code>、<code>com.mi.miplay.mitvupnpsink</code>、<code>com.duokan.airkan.tvbox</code>、<code>com.xiaomi.upnp</code>、<code>com.xiaomi.mitv.smartshare</code></li>
+</ul>
+<p>另外有三个可选组件我暂时保留了：<strong>小爱语音</strong>（<code>com.xiaomi.voicecontrol</code>）、<strong>大屏米家</strong>（<code>com.xiaomi.smarthome.tv</code>）、<strong>小米应用商店</strong>（<code>com.xiaomi.mitv.appstore</code>）。如果你平时完全不用，也可以用同样命令清掉。</p>
+<h3 id="顺手给动画提速-实测对比"><a href="#顺手给动画提速-实测对比" class="headerlink" title="顺手给动画提速 &amp; 实测对比"></a>顺手给动画提速 &amp; 实测对比</h3><p>把系统三项全局动画缩放调到 <code>0.5x</code>，遥控器操作的跟手感会明显提升一截：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb -s 192.168.X.32:5555 shell <span class="string">&quot;settings put global window_animation_scale 0.5; settings put global transition_animation_scale 0.5; settings put global animator_duration_scale 0.5&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>精简完甚至还没重启，内存变化就已经立竿见影：</p>
+<table>
+<thead>
+<tr>
+<th align="left">实测指标</th>
+<th align="left">精简前</th>
+<th align="left">精简后（未重启即生效）</th>
+<th align="left">变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>MemFree（空闲内存）</strong></td>
+<td align="left"><code>44 MB</code></td>
+<td align="left"><code>380 MB</code></td>
+<td align="left"><strong>+336 MB</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>MemAvailable（可用内存）</strong></td>
+<td align="left"><code>621 MB</code></td>
+<td align="left"><code>802 MB</code></td>
+<td align="left"><strong>+181 MB</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>按 Home 键响应</strong></td>
+<td align="left">PatchWall 广告瀑布流</td>
+<td align="left">Projectivy 极简桌面</td>
+<td align="left"><strong>无广告、秒进</strong></td>
+</tr>
+</tbody></table>
+<p><img src="https://maxcdn.hjhblr.com/blog/posts/2026-12-05-mijia-projector-adb/02.webp" alt="Image 2"></p>
+<blockquote>
+<p>💡 <strong>彻底关闭官方开机广告</strong>：如果重启时仍有几秒品牌开机广告，可以直接联系小米在线客服，提供产品型号 <code>TYY01ZM</code> 和本机 Wi-Fi MAC 地址（格式如 <code>AA:BB:CC:DD:EE:FF</code>，在系统网络信息页查看），申请后台永久关闭开机广告，一般 1～2 个工作日生效。</p>
+</blockquote>
+<hr>
+<h2 id="三、Android-6-0-1-观影软件升级与-Emby-避坑"><a href="#三、Android-6-0-1-观影软件升级与-Emby-避坑" class="headerlink" title="三、Android 6.0.1 观影软件升级与 Emby 避坑"></a>三、Android 6.0.1 观影软件升级与 Emby 避坑</h2><p>老设备装软件最大的坑不在性能，而在 <strong>API 版本（SDK 23）和 CPU 架构（<code>armeabi-v7a</code>）</strong>。</p>
+<p>这次升级 NAS 观影客户端 <strong>Emby</strong> 时，我就实打实踩了一个版本坑：</p>
+<ul>
+<li>原本机子里装的是 <code>Emby for Android TV</code>（包名 <code>tv.emby.embyatv</code>），想去 GitHub 官方 Release 下个最新版 <code>2.5.03g</code> 升级，结果直接报错 <code>INSTALL_FAILED_OLDER_SDK</code>。</li>
+<li>查了提交记录才发现：<code>Emby for Android TV</code> 从 <strong><code>2.1.54g</code> 起把 <code>minSdkVersion</code> 提高到了 24（Android 7.0）</strong>，直接放弃了 Android 6.0。</li>
+</ul>
+<p>最终的稳妥组合方案是<strong>双版本并存</strong>：</p>
+<table>
+<thead>
+<tr>
+<th align="left">应用</th>
+<th align="left">包名</th>
+<th align="left">实测可用版本</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Emby for Android TV</strong></td>
+<td align="left"><code>tv.emby.embyatv</code></td>
+<td align="left"><code>2.1.29g</code></td>
+<td align="left">Android 6.0 支持的最高旧分支版本（<code>minSdk 21</code>），可原地无损升级，保留全部服务器配置</td>
+</tr>
+<tr>
+<td align="left"><strong>Emby for Android</strong></td>
+<td align="left"><code>com.mb.android</code></td>
+<td align="left"><code>3.5.80</code></td>
+<td align="left">官方统一版客户端（<code>armeabi-v7a</code>，<code>minSdk 23</code>），支持 TV 界面，可与旧版共存，方便长期跟进新特性</td>
+</tr>
+</tbody></table>
+<p>除了 Emby，家里原本装的国内和 NAS 观影应用全部完整保留并正常使用：</p>
+<ul>
+<li><strong>飞牛影视</strong>（<code>com.trim.tv</code>）—— 搭配飞牛 NAS 直连播片非常顺手；</li>
+<li><strong>国内主流大屏端</strong>：云视听小电视（B站）、云视听极光（腾讯）、银河奇异果（爱奇艺）、CIBN 酷喵（优酷）。</li>
+</ul>
+<p>如果后续还要扩展：</p>
+<ul>
+<li><strong>听歌</strong>：QQ 音乐 TV 版（<code>com.tencent.qqmusictv</code>）官方支持 Android 5.0+，能直接装；</li>
+<li><strong>IPTV 直播</strong>：无谷歌服务框架的设备优先选 <strong>Televizo</strong>，轻量、免费版功能全且不依赖谷歌激活。</li>
+</ul>
+<hr>
+<h2 id="四、网络接入避坑：主备双-DNS-容灾与-MIUI「单-DNS-显示框」假象"><a href="#四、网络接入避坑：主备双-DNS-容灾与-MIUI「单-DNS-显示框」假象" class="headerlink" title="四、网络接入避坑：主备双 DNS 容灾与 MIUI「单 DNS 显示框」假象"></a>四、网络接入避坑：主备双 DNS 容灾与 MIUI「单 DNS 显示框」假象</h2><p>之前在《旁路由一重启，NAS 就失联？我用双网口把它们彻底隔开了》里聊过家庭网络的容灾设计。这次给投影仪做网络巡检，顺手排掉了一个隐藏隐患。</p>
+<h3 id="1-原本的隐患：手动静态-IP-缺备选-DNS"><a href="#1-原本的隐患：手动静态-IP-缺备选-DNS" class="headerlink" title="1. 原本的隐患：手动静态 IP 缺备选 DNS"></a>1. 原本的隐患：手动静态 IP 缺备选 DNS</h3><p>投影仪之前在 <code>Home_5G</code> 上配的是手动静态 IP，只填了一个指向家庭内部网关&#x2F;旁路由的 DNS（例如 <code>192.168.X.20</code>），没有备选 DNS。</p>
+<p>后果很简单：<strong>只要 NAS 或旁路由关机维护、重启，投影仪连国内常规视频网站都会一起断网。</strong></p>
+<h3 id="2-正确做法：主路由-DHCP-静态绑定-自动获取"><a href="#2-正确做法：主路由-DHCP-静态绑定-自动获取" class="headerlink" title="2. 正确做法：主路由 DHCP 静态绑定 + 自动获取"></a>2. 正确做法：主路由 DHCP 静态绑定 + 自动获取</h3><ol>
+<li>在主路由（<code>192.168.X.1</code>）里，为投影仪的 Wi-Fi MAC（示例 <code>AA:BB:CC:DD:EE:FF</code>）配置 <strong>DHCP 静态绑定</strong>，固定分配 <code>192.168.X.32</code>；</li>
+<li>投影仪 Wi-Fi 改回 <strong>DHCP 自动获取</strong>，完整接收主路由统一下发的主备双 DNS（主 DNS 指向家庭内部 DNS <code>192.168.X.20</code>，备 DNS 填公共 DNS <code>223.5.5.5</code>）以及 IPv6 RA DNS。</li>
+</ol>
+<p>这样平时正常走主 DNS，一旦主 DNS 所在设备宕机或重启，自动切到 <code>223.5.5.5</code> 兜底，看片不中断。</p>
+<h3 id="3-差点被骗的大坑：MIUI-TV-界面只显示一个-DNS"><a href="#3-差点被骗的大坑：MIUI-TV-界面只显示一个-DNS" class="headerlink" title="3. 差点被骗的大坑：MIUI TV 界面只显示一个 DNS"></a>3. 差点被骗的大坑：MIUI TV 界面只显示一个 DNS</h3><p>改完 DHCP 自动获取之后，我打开投影仪的网络详情页一看，DNS 那一栏居然<strong>只显示了 <code>223.5.5.5</code></strong>。第一反应以为 DHCP 没把主 DNS 下发下来，差点又手动改回静态 IP。</p>
+<p>好在顺手用 ADB 敲了一眼底层网络属性：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb -s 192.168.X.32:5555 shell getprop | grep dns</span><br></pre></td></tr></table></figure>
+
+<p>底层实测结果让我哭笑不得：</p>
+<table>
+<thead>
+<tr>
+<th align="left">底层属性</th>
+<th align="left">实际拿到的值（脱敏示例）</th>
+<th align="left">作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>net.dns1</code></strong></td>
+<td align="left"><code>fe80::xxxx:xxxx:xxxx:xxxx%wlan0</code></td>
+<td align="left">IPv6 DNS（最高优先级）</td>
+</tr>
+<tr>
+<td align="left"><strong><code>net.dns2</code></strong></td>
+<td align="left"><code>192.168.X.20</code></td>
+<td align="left">IPv4 主 DNS（家庭内部 DNS）</td>
+</tr>
+<tr>
+<td align="left"><strong><code>net.dns3</code></strong></td>
+<td align="left"><code>223.5.5.5</code></td>
+<td align="left">IPv4 备 DNS（宕机自动兜底）</td>
+</tr>
+</tbody></table>
+<p><img src="https://maxcdn.hjhblr.com/blog/posts/2026-12-05-mijia-projector-adb/03.webp" alt="Image 3"></p>
+<p>真相大白：<strong>MIUI TV 的设置界面压根就只画了一个 DNS 显示框，而且默认把列表里最后一条（<code>net.dns3</code>）覆盖显示在界面上。</strong></p>
+<p>Android 底层其实已经按正确优先级完整拿到了全部三段 DNS，原生公网 IPv6（SLAAC）也完整保留。遇到类似情况，千万别只信 UI 展示，用 <code>getprop</code> 看一眼底层最踏实。</p>
+<hr>
+<h2 id="五、收尾检查与应急兜底"><a href="#五、收尾检查与应急兜底" class="headerlink" title="五、收尾检查与应急兜底"></a>五、收尾检查与应急兜底</h2><ol>
+<li><strong>安全收尾</strong>：全部软件安装和调试完成后，记得回 <strong>设置 → 账号与安全</strong> 关闭 <strong>ADB 调试</strong>，别让 5555 端口一直裸奔在局域网里。</li>
+<li><strong>应急恢复出厂设置</strong>：万一误删了关键系统组件导致异常，直接走官方硬恢复：<blockquote>
+<p>拔掉投影仪电源 → 遥控器同时按住 <strong>主页键 + 返回键</strong> 不放 → 插上电源开机进入官方 Recovery → 选择 <strong>清空所有数据</strong>，几分钟就能满血回到出厂状态。</p>
+</blockquote>
+</li>
+<li><strong>关于这台投影仪的长期演进</strong>：<br>这次改造基本已经把 <code>T968 + 2GB RAM + Android 6.0.1</code> 的硬件潜力榨干了。未来如果越来越多主流 TV 应用像 Emby 旧分支一样彻底放弃 Android 6.0，也完全不用淘汰它——直接把投影仪当成一台 <strong>1080P 纯显示终端</strong>，外接一个现代电视盒子，在 Projectivy 里设为<strong>开机直进 HDMI</strong>，再战几年毫无压力。</li>
+</ol>
+<hr>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>给老硬件续命，核心思路其实就三条：</p>
+<ol>
+<li><strong>能免刷机就不硬刷</strong>——用户级 ADB 精简全可逆，保住光机和对焦驱动，把变砖风险压到零；</li>
+<li><strong>老系统装软件先看 <code>minSdkVersion</code></strong>——搞清 API 版本和架构，少走无谓的闪退与报错弯路；</li>
+<li><strong>网络配置别只信 UI，要信底层</strong>——DHCP 静态绑定配合主备双 DNS，才经得起家庭折腾的日常重启。</li>
+</ol>
+<p>留个问题给你：</p>
+<blockquote>
+<p><strong>你家里吃灰最久、但最后又被你「救活」的数码老物件是什么？</strong></p>
+</blockquote>
+<p>欢迎在评论区聊聊你的续命经验。</p>
+<hr>
+<p><em>免责声明：本文仅作个人数码设备维护与家庭局域网配置经验分享，ADB 精简前请务必核对保护白名单并做好数据备份。</em></p>
+<p><strong>若白知行 · Ruobai AI</strong></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="reward-container">
+  <div>请我一杯咖啡吧！</div>
+  <button>
+    赞赏
+  </button>
+  <div class="post-reward">
+      <div>
+        <img src="/images/wechatpay.jpg" alt="Rui 微信">
+        <span>微信</span>
+      </div>
+      <div>
+        <img src="/images/alipay.jpg" alt="Rui 支付宝">
+        <span>支付宝</span>
+      </div>
+
+  </div>
+</div>
+
+          <div class="followme">
+  <span>欢迎关注我的其它发布渠道</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <span class="social-link">
+            <span class="icon">
+              <i class="fab fa-weixin"></i>
+            </span>
+
+            <span class="label">WeChat</span>
+          </span>
+
+          <img class="social-item-img" src="/images/wxmp-qrcode.jpg">
+      </div>
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/%E8%8B%A5%E7%99%BD%E7%9F%A5%E8%A1%8C/" rel="tag"><i class="fa fa-tag"></i> 若白知行</a>
+              <a href="/tags/%E5%99%A8%C2%B7%E5%B7%A5%E5%85%B7%E5%BF%97/" rel="tag"><i class="fa fa-tag"></i> 器·工具志</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/10/20/%E6%97%81%E8%B7%AF%E7%94%B1%E4%B8%80%E9%87%8D%E5%90%AF%EF%BC%8CNAS%20%E5%B0%B1%E5%A4%B1%E8%81%94%EF%BC%9F%E6%88%91%E7%94%A8%E5%8F%8C%E7%BD%91%E5%8F%A3%E6%8A%8A%E5%AE%83%E4%BB%AC%E5%BD%BB%E5%BA%95%E9%9A%94%E5%BC%80%E4%BA%86/" rel="prev" title="旁路由一重启，NAS 就失联？我用双网口把它们彻底隔开了">
+                  <i class="fa fa-angle-left"></i> 旁路由一重启，NAS 就失联？我用双网口把它们彻底隔开了
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/31/%E6%88%91%E7%9A%84%202026%EF%BC%9A%E8%BF%BD%E4%BA%86%E4%B8%80%E5%B9%B4%20AI%EF%BC%8C%E4%BB%8E%E5%86%99%E4%BB%A3%E7%A0%81%E5%88%B0%E5%AD%A6%E7%9D%80%E8%AE%B2%E6%95%85%E4%BA%8B/" rel="next" title="我的 2026：追了一年 AI，从写代码到学着讲故事">
+                  我的 2026：追了一年 AI，从写代码到学着讲故事 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    
+  <div class="comments" id="disqus_thread">
+    <noscript>Please enable JavaScript to view the comments powered by Disqus.</noscript>
+  </div>
+  
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="beian"><a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">京ICP备17046037号 </a>
+      <img src="/images/beian.png" alt=""><a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010502033928" rel="noopener" target="_blank">京公网安备11010502033928号 </a>
+  </div>
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Rui</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+      <span>站点总字数：</span>
+    <span title="站点总字数">62k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span>站点阅读时长 &asymp;</span>
+    <span title="站点阅读时长">3:45</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+  <a href="https://github.com/imrui" class="github-corner" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我" rel="noopener" target="_blank"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="disqus" type="application/json">{"enable":true,"shortname":"imrui","count":true,"i18n":{"disqus":"disqus"}}</script>
+<script src="/js/third-party/comments/disqus.js" defer></script>
+
+<script>
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/ribbon.js@1.0.2/dist/ribbon.min.js';
+    s.setAttribute('size', '300');
+    s.setAttribute('alpha', '0.3');
+    s.setAttribute('zIndex', '-1');
+    document.body.appendChild(s);
+  })();
+</script>
+
+</body>
+</html>
